@@ -34,20 +34,20 @@ ExecStart=/usr/bin/podman run --conmon-pidfile %t/lemonldapng-app.pid \
         --env LOGLEVEL=error \
         --env FASTCGI_LISTEN_PORT=9000 \
         --env PORT=80 \
-        --volume etc:/etc/lemonldap-ng:Z \
-        --volume var-conf:/var/lib/lemonldap-ng/conf:Z \
-        --volume var-sessions:/var/lib/lemonldap-ng/sessions:Z \
-        --volume var-psessions:/var/lib/lemonldap-ng/psessions:Z \
-        --volume nginx:/etc/nginx/sites-enabled:Z \
-        --volume ./llng/theme:/usr/share/lemonldap-ng/portal/htdocs/static/CustomTheme:Z \
-        --volume ./llng/template:/usr/share/lemonldap-ng/portal/templates/CustomTheme:Z \
-        --volume ./llng/plugins:/usr/share/perl5/Lemonldap/NG/Portal/Plugins/CustomPlugin:Z \
-        --volume ./llng/register:/usr/share/perl5/Lemonldap/NG/Portal/Register/CustomRegister:Z \
-        --volume ./llng/userdb:/usr/share/perl5/Lemonldap/NG/Portal/UserDB/CustomUserdb:Z \
-        --volume ./llng/auth:/usr/share/perl5/Lemonldap/NG/Portal/Auth/CustomAuth:Z \
-        --volume ./llng/captcha:/usr/share/perl5/Lemonldap/NG/Portal/Captcha/CustomCaptcha:Z \
-        --volume ./llng/menutab:/usr/share/perl5/Lemonldap/NG/Portal/MenuTab/CustomMenuTab:Z \
-        --volume ./llng/apps:/usr/share/lemonldap-ng/portal/htdocs/static/common/apps:Z \
+        --volume etc:/etc/lemonldap-ng:z \
+        --volume var-conf:/var/lib/lemonldap-ng/conf:z \
+        --volume var-sessions:/var/lib/lemonldap-ng/sessions:z \
+        --volume var-psessions:/var/lib/lemonldap-ng/psessions:z \
+        --volume nginx:/etc/nginx/sites-enabled:z \
+        --volume ./llng/theme:/usr/share/lemonldap-ng/portal/htdocs/static/CustomTheme:z \
+        --volume ./llng/template:/usr/share/lemonldap-ng/portal/templates/CustomTheme:z \
+        --volume ./llng/plugins:/usr/share/perl5/Lemonldap/NG/Portal/Plugins/CustomPlugin:z \
+        --volume ./llng/register:/usr/share/perl5/Lemonldap/NG/Portal/Register/CustomRegister:z \
+        --volume ./llng/userdb:/usr/share/perl5/Lemonldap/NG/Portal/UserDB/CustomUserdb:z \
+        --volume ./llng/auth:/usr/share/perl5/Lemonldap/NG/Portal/Auth/CustomAuth:z \
+        --volume ./llng/captcha:/usr/share/perl5/Lemonldap/NG/Portal/Captcha/CustomCaptcha:z \
+        --volume ./llng/menutab:/usr/share/perl5/Lemonldap/NG/Portal/MenuTab/CustomMenuTab:z \
+        --volume ./llng/apps:/usr/share/lemonldap-ng/portal/htdocs/static/common/apps:z \
     ${LEMONLDAP_NG_IMAGE}
 ExecStartPost=/usr/local/bin/runagent update-smtp-settings
 ExecStartPost=/usr/local/bin/runagent update-ldap-settings
